@@ -1,13 +1,14 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import { entrySlug } from '@/utils/common-utils'
 
 export const prerender = true
 export async function getStaticPaths() {
   const pages: CollectionEntry<'pages'>[] = await getCollection('pages')
   return pages.map((page) => {
     return {
-      params: { slug: page.id },
+      params: { slug: entrySlug(page) },
       props: { page }
     }
   })
@@ -28,9 +29,7 @@ const { Content } = await render(page)
 >
   <article class='mb-16 sm:mb-24'>
     <header class='mb-8'>
-      <h1
-        class='text-3xl leading-tight font-serif font-medium sm:text-5xl sm:leading-tight'
-      >
+      <h1 class='text-3xl leading-tight font-serif font-medium sm:text-5xl sm:leading-tight'>
         {title}
       </h1>
     </header>

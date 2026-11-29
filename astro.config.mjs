@@ -22,7 +22,7 @@ export default defineConfig({
     alpinejs(),
     react(),
     robotsTxt({
-      sitemap: `${baseSite}/sitemap.xml`,
+      sitemap: `${baseSite}/sitemap-index.xml`,
     }),
     keystatic(),
     playformCompress(),

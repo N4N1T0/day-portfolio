@@ -15,3 +15,10 @@ export function slugify(input?: string) {
 
   return slug;
 }
+
+/**
+ * Clean URL slug for a content entry (id is the file name, extension included).
+ */
+export function entrySlug(entry: { id: string }) {
+  return slugify(entry.id.replace(/\.(mdx?|mdoc)$/i, ""));
+}
