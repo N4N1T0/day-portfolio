@@ -3,6 +3,7 @@ import { type CollectionEntry, getCollection, render } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import ProjectPreview from '@/components/ProjectPreview.astro'
 import { sortItemsByDateDesc } from '@/utils/data-utils'
+import { entrySlug } from '@/utils/common-utils'
 
 export const prerender = true
 export async function getStaticPaths() {
@@ -11,7 +12,7 @@ export async function getStaticPaths() {
   ).sort(sortItemsByDateDesc)
   const projectCount = projects.length
   return projects.map((project, index) => ({
-    params: { slug: project.id },
+    params: { slug: entrySlug(project) },
     props: {
       project,
       prevProject: index + 1 !== projectCount ? projects[index + 1] : null,
@@ -51,27 +52,25 @@ const { Content } = await render(project)
       <Content />
     </div>
   </article>
-  {
-    (prevProject || nextProject) && (
-      <div class='my-16 sm:my-24'>
-        <h2 class='mb-12 text-xl font-serif italic sm:mb-16 sm:text-2xl'>
-          View Next
-        </h2>
-        {nextProject && (
-          <ProjectPreview
-            project={nextProject}
-            class='mb-10 sm:mb-12'
-            headingLevel='h3'
-          />
-        )}
-        {prevProject && (
-          <ProjectPreview
-            project={prevProject}
-            class='mb-10 sm:mb-12'
-            headingLevel='h3'
-          />
-        )}
-      </div>
-    )
-  }
+  {(prevProject || nextProject) && (
+    <div class='my-16 sm:my-24'>
+      <h2 class='mb-12 text-xl font-serif italic sm:mb-16 sm:text-2xl'>
+        View Next
+      </h2>
+      {nextProject && (
+        <ProjectPreview
+          project={nextProject}
+          class='mb-10 sm:mb-12'
+          headingLevel='h3'
+        />
+      )}
+      {prevProject && (
+        <ProjectPreview
+          project={prevProject}
+          class='mb-10 sm:mb-12'
+          headingLevel='h3'
+        />
+      )}
+    </div>
+  )}
 </BaseLayout>

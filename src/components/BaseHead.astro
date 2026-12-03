@@ -12,11 +12,14 @@ export type Props = {
 }
 
 const {
-  description = '',
+  description = siteConfig.description,
   image = siteConfig.image,
   pageType = 'website'
 } = Astro.props
-const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ')
+const isHome = Astro.url.pathname === '/'
+const title = isHome
+  ? (Astro.props.title ?? siteConfig.title)
+  : [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ')
 const resolvedImage = image?.src
   ? {
       src: new URL(image.src, Astro.site).toString(),
@@ -49,20 +52,14 @@ function formatCanonicalURL(url: string | URL) {
 <!-- Fonts -->
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
-<GoogleFontsOptimizer
-  url='https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap'
-/>
+<GoogleFontsOptimizer url='https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap' />
 
 <!-- Site Author Info -->
 <meta name='author' content={siteConfig.author} />
-<meta name='creator' content={siteConfig.author} />
-<meta name='designer' content={siteConfig.author} />
-<meta name='publisher' content={siteConfig.author} />
 
 <!-- Low Priority Global Metadata -->
 <link rel='icon' type='image/svg+xml' href='/favicon/favicon.ico' />
 <link rel='sitemap' href='/sitemap-index.xml' />
-<link rel='alternate' type='application/rss+xml' href='/rss.xml' title='RSS' />
 
 <!-- Page Metadata -->
 <link rel='canonical' href={formatCanonicalURL(canonicalURL)} />
@@ -75,27 +72,21 @@ function formatCanonicalURL(url: string | URL) {
 <meta property='og:site_name' content='Dayana Abuin Portfolio' />
 <meta property='og:description' content={description} />
 {resolvedImage?.src && <meta property='og:image' content={resolvedImage.src} />}
-{
-  resolvedImage?.alt && (
-    <meta property='og:image:alt' content={resolvedImage.alt} />
-  )
-}
+{resolvedImage?.alt && (
+  <meta property='og:image:alt' content={resolvedImage.alt} />
+)}
 
 <!-- X/Twitter -->
 <meta property='twitter:card' content='summary_large_image' />
 <meta property='twitter:url' content={formatCanonicalURL(canonicalURL)} />
 <meta property='twitter:title' content={title} />
 <meta property='twitter:description' content={description} />
-{
-  resolvedImage?.src && (
-    <meta property='twitter:image' content={resolvedImage.src} />
-  )
-}
-{
-  resolvedImage?.alt && (
-    <meta name='twitter:image:alt' content={resolvedImage?.alt} />
-  )
-}
+{resolvedImage?.src && (
+  <meta property='twitter:image' content={resolvedImage.src} />
+)}
+{resolvedImage?.alt && (
+  <meta name='twitter:image:alt' content={resolvedImage?.alt} />
+)}
 
 <!-- Schema.org -->
 <Schema
@@ -109,13 +100,13 @@ function formatCanonicalURL(url: string | URL) {
       'University of Habana'
     ],
     gender: 'Female',
-    email: 'dayana.abuinr@gmailcom',
-    birthDate: '1991-10-12',
+    email: 'dayana.abuinr@gmail.com',
     description: 'Marketeer. Copywriter. Linguist. Tech Enthusiast.',
     worksFor: 'Interprefy',
     knowsLanguage: ['English', 'Spanish', 'French', 'German'],
-    name: siteConfig.title,
-    url: siteConfig.url
+    name: siteConfig.author,
+    url: new URL('/', Astro.site).toString(),
+    sameAs: (siteConfig.socialLinks ?? []).map((l) => l.href)
   }}
 />
 
@@ -123,6 +114,6 @@ function formatCanonicalURL(url: string | URL) {
 <link
   rel='alternate'
   type='application/rss+xml'
-  title="Your Site's Title"
+  title={siteConfig.title}
   href={new URL('rss.xml', Astro.site)}
 />

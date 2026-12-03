@@ -25,6 +25,7 @@ export type Subscribe = {
 export type SiteConfig = {
   logo?: Image;
   title: string;
+  homeTitle?: string;
   subtitle?: string;
   description: string;
   image?: Image;
@@ -42,8 +43,10 @@ export type SiteConfig = {
 
 const siteConfig: SiteConfig = {
   title: "Dayana Abuin Rios - Portfolio",
+  homeTitle: "Dayana Abuin Rios | Marketing, Copywriting & Localization",
   subtitle: "Marketeer. Copywriter. Linguist. Tech Enthusiast.",
-  description: "Welcome to my Portfolio - As Marketeer/Copywriter/Linguist",
+  description:
+    "Portfolio of Dayana Abuin Rios, a language technology specialist in marketing, copywriting and localization. Projects, blog and CV.",
   url: process.env.CI
     ? "https://www.dayanaabuinrios.marketing/"
     : "http://localhost:4321",
@@ -100,7 +103,7 @@ const siteConfig: SiteConfig = {
     actions: [
       {
         text: "Get in Touch",
-        href: "/contact",
+        href: "/info/contact",
       },
     ],
   },
@@ -111,7 +114,7 @@ const siteConfig: SiteConfig = {
   },
   postsPerPage: 8,
   projectsPerPage: 8,
-  author: "Adrian Alvarez Alonso",
+  author: "Dayana Abuin Rios",
 };
 
 export default siteConfig;

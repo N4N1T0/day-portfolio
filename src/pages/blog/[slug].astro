@@ -5,6 +5,7 @@ import Button from '@/components/Button.astro'
 import FormattedDate from '@/components/FormattedDate.astro'
 import PostPreview from '@/components/PostPreview.astro'
 import { sortItemsByDateDesc } from '@/utils/data-utils'
+import { entrySlug } from '@/utils/common-utils'
 
 export const prerender = true
 export async function getStaticPaths() {
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
   )
   const postCount = posts.length
   return posts.map((post, index) => ({
-    params: { slug: post.id },
+    params: { slug: entrySlug(post) },
     props: {
       post,
       prevPost: index + 1 !== postCount ? posts[index + 1] : null,
@@ -51,66 +52,52 @@ const { Content } = await render(post)
       </h1>
       <div class='mt-4 text-sm'>
         <FormattedDate date={publishDate} />
-        {
-          updatedDate && (
-            <>
-              {' '}
-              <span>
-                (Updated on <FormattedDate date={updatedDate} />)
-              </span>
-            </>
-          )
-        }
+        {updatedDate && (
+          <>
+            {' '}
+            <span>
+              (Updated on <FormattedDate date={updatedDate} />)
+            </span>
+          </>
+        )}
       </div>
     </header>
     <div class='max-w-none prose prose-dante sm:prose-lg'>
       <Content />
     </div>
-    <div
-      class='mt-8 flex flex-wrap items-center gap-6 text-sm justify-between sm:mt-12 sm:text-base'
-    >
-      {
-        tags.length > 0 && (
-          <div class='flex flex-wrap gap-x-5 gap-y-1 text-sm'>
-            {tags.map((tag: string) => (
-              // Make it a link later
-              <span class='text-main hover:underline'>#{tag}</span>
-            ))}
-          </div>
-        )
-      }
+    <div class='mt-8 flex flex-wrap items-center gap-6 text-sm justify-between sm:mt-12 sm:text-base'>
+      {tags.length > 0 && (
+        <div class='flex flex-wrap gap-x-5 gap-y-1 text-sm'>
+          {tags.map((tag: string) => (
+            // Make it a link later
+            <span class='text-main hover:underline'>#{tag}</span>
+          ))}
+        </div>
+      )}
       <Button
         class='copy-url-button'
         aria-label='Copy link'
         data-url={href}
         data-tooltip-default='Copy link'
-        data-tooltip-success='Copied'>Share</Button
+        data-tooltip-success='Copied'
       >
+        Share
+      </Button>
     </div>
   </article>
-  {
-    (prevPost || nextPost) && (
-      <div class='my-16 sm:my-24'>
-        <h2 class='mb-12 text-xl font-serif italic sm:mb-16 sm:text-2xl'>
-          Read Next
-        </h2>
-        {nextPost && (
-          <PostPreview
-            post={nextPost}
-            class='mb-10 sm:mb-12'
-            headingLevel='h3'
-          />
-        )}
-        {prevPost && (
-          <PostPreview
-            post={prevPost}
-            class='mb-10 sm:mb-12'
-            headingLevel='h3'
-          />
-        )}
-      </div>
-    )
-  }
+  {(prevPost || nextPost) && (
+    <div class='my-16 sm:my-24'>
+      <h2 class='mb-12 text-xl font-serif italic sm:mb-16 sm:text-2xl'>
+        Read Next
+      </h2>
+      {nextPost && (
+        <PostPreview post={nextPost} class='mb-10 sm:mb-12' headingLevel='h3' />
+      )}
+      {prevPost && (
+        <PostPreview post={prevPost} class='mb-10 sm:mb-12' headingLevel='h3' />
+      )}
+    </div>
+  )}
 </BaseLayout>
 
 <script>
